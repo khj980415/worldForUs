@@ -1,0 +1,57 @@
+# rules.yaml — 수치 규칙
+# 필드 정의: docs/WORLD_PACK_SPEC.md 3절 / 검증: schemas/world-pack.schema.json#/$defs/rules
+# 여기에 쓰는 id 문자열(stat, meter)이 곧 엔진이 다루는 key 다. 엔진은 의미를 모른다.
+
+stats:                      # 캐릭터 능력치. 판정에 쓰인다
+  - id: stat_a              # TODO
+    label: "능력치 A"
+    min: 1
+    max: 5
+    default: 1
+    description: "이 능력치로 판정하는 행동의 예"
+
+stat_points:                # 캐릭터 생성 시 default 에 더해 분배할 포인트
+  total: 3
+  max_per_stat: 4
+
+meters:                     # 시간에 따라 변하는 수치
+  - id: meter_a             # TODO
+    label: "수치 A"
+    min: 0
+    max: 10
+    start: 10
+    daily: 0                # 일차가 바뀔 때 증감
+    visible: true
+    thresholds: []
+    #  - { below: 3, label: "위험", check_modifier: -1, effects: [] }
+    on_zero: []
+    #  - { type: set_status, target: $self, status: incapacitated }
+    on_max: []
+
+check:                      # 판정 방식: sum_vs_difficulty | roll_under
+  mode: sum_vs_difficulty
+  dice: 2d6
+  stat_modifier: { type: direct }
+  difficulties:             # LLM은 key만 고른다
+    easy: 6
+    normal: 8
+    hard: 10
+  # critical: { success_on: [12], failure_on: [2] }
+
+clock:
+  slots:                    # 하루의 시간대 (순서대로)
+    - { id: morning, label: "아침" }
+    - { id: night, label: "밤" }
+  # max_days: 30
+
+carry:
+  mode: none                # slots | weight | none
+  # limit: 8
+  # stat_bonus: { stat: stat_a, per_point: 1 }
+
+# limits:                   # 생략하면 엔진 기본값 (ENGINE_CONTRACT 4.5)
+#   max_meter_delta: 3
+#   max_stat_delta: 1
+#   max_item_qty: 5
+#   max_clock_steps: 2
+#   max_effects_per_batch: 12

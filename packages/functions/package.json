@@ -1,0 +1,8 @@
+{
+  "name": "@worldforus/functions",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supabase Edge Functions — LLM 호출, 주사위, 룰 처리, DB 쓰기",
+  "type": "module",
+  "scripts": {}
+}

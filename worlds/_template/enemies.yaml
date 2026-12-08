@@ -1,0 +1,18 @@
+# enemies.yaml — encounter(조우) 템플릿
+# 필드 정의: docs/WORLD_PACK_SPEC.md 6절 (라운드 해결 방식은 M6에서 확정)
+
+encounters: []
+#  - id: encounter_a
+#    label: "조우 A"
+#    kind: combat             # 자유 텍스트. 엔진은 의미를 모른다
+#    description: "TODO"
+#    locations: [start_room]  # 생략하면 어디서나
+#    danger: 1
+#    opponents:
+#      - { id: opponent_a, label: "상대 A", count: 1, stats: { stat_a: 2 } }
+#    rounds: { max: 3 }
+#    escape: { stat: stat_a, difficulty: normal }
+#    on_victory: []
+#    on_defeat:
+#      - { type: modify_meter, target: $participants, meter: meter_a, delta: -2 }
+#    on_escape: []
