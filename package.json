@@ -1,0 +1,17 @@
+{
+  "name": "worldforus",
+  "private": true,
+  "version": "0.0.0",
+  "description": "LLM이 GM을 맡는 2인용 역극 웹 플랫폼 (엔진 + 월드팩 구조)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "validate:worlds": "node -e \"console.log('validate:worlds: not implemented yet (M2)')\"",
+    "test:worlds": "node -e \"console.log('test:worlds: not implemented yet (M2)')\"",
+    "dev": "node -e \"console.log('dev: not implemented yet (M7)')\""
+  }
+}

@@ -1,0 +1,22 @@
+# locations.yaml — 장소 노드 그래프와 spot
+# 필드 정의: docs/WORLD_PACK_SPEC.md 5절, 설계 근거: docs/adr/0003-node-graph-map.md
+# connections 는 기본 양방향이다. 한쪽에만 적어도 된다.
+
+locations:
+  - id: start_room          # TODO
+    label: "시작 장소"
+    description: "TODO"
+    danger: 0               # 0~5
+    tags: []
+    connections: []
+    #  - { to: other_place, cost: 1, requires_flag: door_open, one_way: false }
+    spots: []
+    #  - id: start_room_desk          # 월드팩 전체에서 유일
+    #    label: "책상"
+    #    description: "서랍이 조금 열려 있다."
+    #    hidden: false
+    #    difficulty: easy             # rules.check.difficulties 의 key
+    #    check_stat: stat_a
+    #    loot:
+    #      - { item: item_a, qty: [1, 2], weight: 3 }
+    #    loot_rolls: 1

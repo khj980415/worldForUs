@@ -1,0 +1,15 @@
+# events.yaml — 확률 이벤트 테이블
+# 필드 정의: docs/WORLD_PACK_SPEC.md 7절. 확률 판정은 서버가 한다.
+
+tables: []
+#  - id: event_table_a
+#    trigger: day_start       # day_start | move | exhaust_spot | slot_change
+#    chance: 0.3
+#    when: { min_day: 2, danger_min: 1 }
+#    entries:
+#      - id: event_a
+#        weight: 1
+#        label: "이벤트 A"
+#        narrative_hint: "2차 서술 프롬프트에 들어갈 힌트"
+#        effects:
+#          - { type: modify_meter, target: $each, meter: meter_a, delta: -1 }

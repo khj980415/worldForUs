@@ -1,0 +1,32 @@
+name: validate-worlds
+
+on:
+  pull_request:
+    paths:
+      - "worlds/**"
+      - "schemas/**"
+      - "packages/engine/**"
+  push:
+    branches: [main]
+    paths:
+      - "worlds/**"
+      - "schemas/**"
+      - "packages/engine/**"
+
+concurrency:
+  group: validate-worlds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm validate:worlds
+      - run: pnpm test:worlds

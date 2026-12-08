@@ -1,0 +1,10 @@
+{
+  "name": "@worldforus/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "타임라인 UI — Vue 3 (Options API) + Vite + Pinia + SCSS",
+  "type": "module",
+  "scripts": {
+    "dev": "node -e \"console.log('web dev: not implemented yet (M7)')\""
+  }
+}
